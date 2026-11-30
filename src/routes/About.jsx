@@ -2,19 +2,22 @@ import React from "react";
 import ProfileName from "../components/ProfileName";
 
 // Member Assets import
-import  DomPic from "../assets/profiles/DomPic.jpg"
-import JorammPic from "../assets/profiles/JorammPic.jpg"
-import JenselPic from "../assets/profiles/JenselPic.jpg"
-import RhaiPic from "../assets/profiles/RhaiPic.png"
-import MartinaPic from "../assets/profiles/MartinaPic.jpeg"
+import DomPic from "../assets/profiles/DomPic.jpg";
+import JorammPic from "../assets/profiles/JorammPic.jpg";
+import JenselPic from "../assets/profiles/JenselPic.jpg";
+import RhaiPic from "../assets/profiles/RhaiPic.png";
+import MartinaPic from "../assets/profiles/MartinaPic.jpeg";
 
+// Diagram Assets import (replace with your actual filenames)
+import WhatIsTheProjectPic from "../assets/WhatIsTheProjectPic.jpg"
+import WhyAreWeDoingThisPic from "../assets/WhyAreWeDoingThisPic.jpg"
 
 const TEAM_MEMBERS = [
-    { image: DomPic , name: "Sofron Dominic Casihan" },
-    { image: JorammPic , name: "Joramm Dela Torre" },
-    { image: JenselPic , name: "Jensel Espada" },
-    { image: RhaiPic , name: "Rhaizza Legaspi" },
-    { image: MartinaPic , name: "Martina Raymundo" },
+    { image: DomPic, name: "Sofron Dominic Casihan" },
+    { image: JorammPic, name: "Joramm Dela Torre" },
+    { image: JenselPic, name: "Jensel Espada" },
+    { image: RhaiPic, name: "Rhaizza Legaspi" },
+    { image: MartinaPic, name: "Martina Raymundo" },
 ];
 
 export default function AboutPage() {
@@ -23,7 +26,7 @@ export default function AboutPage() {
             {/* Section 1: Who We Are */}
             <section className="text-center">
                 <h2 className="text-xl font-bold tracking-wide text-shadow-grey mb-8">
-                    WHO WE ARE?
+                    WHO ARE WE?
                 </h2>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 max-w-3xl mx-auto">
                     {TEAM_MEMBERS.map((member, idx) => (
@@ -38,8 +41,12 @@ export default function AboutPage() {
 
             {/* Section 2: What Is This Project */}
             <section className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                <div className="h-52 rounded-lg bg-floral-white-800 border border-shadow-grey-900 flex items-center justify-center text-xs text-shadow-grey-700">
-                    Diagram / Visual Placeholder
+                <div className="h-52 rounded-lg bg-floral-white-800 border border-shadow-grey-900 overflow-hidden flex items-center justify-center">
+                    <img
+                        src={WhatIsTheProjectPic}
+                        alt="4-Way Block-Set Associative Cache Architecture Diagram"
+                        className="w-full h-full object-contain"
+                    />
                 </div>
                 <div className="space-y-3">
                     <h3 className="text-lg font-bold text-shadow-grey">
@@ -65,8 +72,12 @@ export default function AboutPage() {
                         By turning memory block accesses, evictions, and timing calculations into an interactive, step-by-step visual experience, we aim to help fellow students experiment freely and see how cache design directly impacts system performance.
                     </p>
                 </div>
-                <div className="h-52 rounded-lg bg-floral-white-800 border border-shadow-grey-900 flex items-center justify-center text-xs text-shadow-grey-700 order-1 md:order-2">
-                    Diagram / Visual Placeholder
+                <div className="h-52 rounded-lg bg-floral-white-800 border border-shadow-grey-900 overflow-hidden flex items-center justify-center order-1 md:order-2">
+                    <img
+                        src={WhyAreWeDoingThisPic}
+                        alt="Interactive Cache Simulation Learning Concept"
+                        className="w-full h-full object-contain"
+                    />
                 </div>
             </section>
         </main>
