@@ -1,4 +1,5 @@
 import React from "react";
+import FadeIn from "../components/FadeIn";
 
 const ARCHITECTURE_PARAMS = [
     {
@@ -76,64 +77,68 @@ export default function SpecsPage() {
             </div>
 
             {/* Section 1: Architecture Parameters Table */}
-            <section className="rounded-lg bg-floral-white-800 border border-shadow-grey-900 p-6 space-y-4">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-shadow-grey">
-                    Architecture Parameters
-                </h3>
+            <FadeIn direction="left">
+                <section className="rounded-lg bg-floral-white-800 border border-shadow-grey-900 p-6 space-y-4">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-shadow-grey">
+                        Architecture Parameters
+                    </h3>
 
-                <div className="overflow-x-auto rounded border border-shadow-grey-900 bg-floral-white-900">
-                    <table className="w-full text-left border-collapse text-xs">
-                        <thead>
-                            <tr className="border-b border-shadow-grey-900 bg-shadow-grey text-floral-white">
-                                <th className="py-2.5 px-4 font-semibold">Parameter</th>
-                                <th className="py-2.5 px-4 font-semibold">Specification</th>
-                                <th className="py-2.5 px-4 font-semibold">Details</th>
-                            </tr>
-                        </thead>
-                        <tbody className="divide-y divide-shadow-grey-900 text-shadow-grey">
-                            {ARCHITECTURE_PARAMS.map((item) => (
-                                <tr key={item.parameter}>
-                                    <td className="py-2.5 px-4 font-semibold whitespace-nowrap">
-                                        {item.parameter}
-                                    </td>
-                                    <td className="py-2.5 px-4 font-mono text-oxblood-700 whitespace-nowrap">
-                                        {item.value}
-                                    </td>
-                                    <td className="py-2.5 px-4 text-shadow-grey-600">
-                                        {item.notes}
-                                    </td>
+                    <div className="overflow-x-auto rounded border border-shadow-grey-900 bg-floral-white-900">
+                        <table className="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr className="border-b border-shadow-grey-900 bg-shadow-grey text-floral-white">
+                                    <th className="py-2.5 px-4 font-semibold">Parameter</th>
+                                    <th className="py-2.5 px-4 font-semibold">Specification</th>
+                                    <th className="py-2.5 px-4 font-semibold">Details</th>
                                 </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
-            </section>
+                            </thead>
+                            <tbody className="divide-y divide-shadow-grey-900 text-shadow-grey">
+                                {ARCHITECTURE_PARAMS.map((item) => (
+                                    <tr key={item.parameter}>
+                                        <td className="py-2.5 px-4 font-semibold whitespace-nowrap">
+                                            {item.parameter}
+                                        </td>
+                                        <td className="py-2.5 px-4 font-mono text-oxblood-700 whitespace-nowrap">
+                                            {item.value}
+                                        </td>
+                                        <td className="py-2.5 px-4 text-shadow-grey-600">
+                                            {item.notes}
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </FadeIn>
 
             {/* Section 2: Test Case Sequences */}
-            <section className="rounded-lg bg-floral-white-800 border border-shadow-grey-900 p-6 space-y-4">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-shadow-grey">
-                    Supported Test Case Sequences
-                </h3>
+            <FadeIn direction="right">
+                <section className="rounded-lg bg-floral-white-800 border border-shadow-grey-900 p-6 space-y-4">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-shadow-grey">
+                        Supported Test Case Sequences
+                    </h3>
 
-                <div className="grid grid-cols-1 gap-3">
-                    {TEST_CASES.map((test) => (
-                        <div
-                            key={test.name}
-                            className="rounded border border-shadow-grey-900 bg-floral-white-900 p-4 space-y-1.5"
-                        >
-                            <h4 className="text-sm font-bold text-shadow-grey">
-                                {test.name}
-                            </h4>
-                            <p className="text-xs text-shadow-grey-600 leading-relaxed">
-                                {test.rule}
-                            </p>
-                            <p className="text-xs font-mono text-shadow-grey-700 bg-floral-white-800 px-2.5 py-1.5 rounded border border-shadow-grey-900">
-                                {test.example}
-                            </p>
-                        </div>
-                    ))}
-                </div>
-            </section>
+                    <div className="grid grid-cols-1 gap-3">
+                        {TEST_CASES.map((test) => (
+                            <div
+                                key={test.name}
+                                className="rounded border border-shadow-grey-900 bg-floral-white-900 p-4 space-y-1.5"
+                            >
+                                <h4 className="text-sm font-bold text-shadow-grey">
+                                    {test.name}
+                                </h4>
+                                <p className="text-xs text-shadow-grey-600 leading-relaxed">
+                                    {test.rule}
+                                </p>
+                                <p className="text-xs font-mono text-shadow-grey-700 bg-floral-white-800 px-2.5 py-1.5 rounded border border-shadow-grey-900">
+                                    {test.example}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+            </FadeIn>
         </main>
     );
 }

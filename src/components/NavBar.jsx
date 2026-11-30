@@ -9,7 +9,7 @@ const NAV_ITEMS = [
 
 export default function Navbar() {
     return (
-        <header className="relative bg-shadow-grey text-floral-white px-6 py-3 flex items-center justify-center border-b border-shadow-grey-400">
+        <header className="sticky top-0 z-50 bg-shadow-grey text-floral-white px-6 py-3 flex items-center justify-center border-b border-shadow-grey-400">
             <Link
                 to="/"
                 className="absolute left-6 text-xs font-bold tracking-wider uppercase text-floral-white-700 hover:text-oxblood-700"

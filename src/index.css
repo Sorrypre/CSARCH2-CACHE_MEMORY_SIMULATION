@@ -40,3 +40,94 @@ body {
     color: var(--color-shadow-grey);
     font-family: system-ui, -apple-system, sans-serif;
 }
+
+/* Pulse animation: runs all the time, stops while hovered */
+@keyframes btn-pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.07); }
+}
+
+.btn-pulse {
+    animation: btn-pulse 1.6s ease-in-out infinite;
+}
+
+/* Stop moving when the mouse is over the button (or it has keyboard focus) */
+.btn-pulse:hover,
+.btn-pulse:focus-visible {
+    animation: none;
+}
+
+/* Fade-in on scroll: soft easing, short travel distance */
+.fade-in-section {
+    opacity: 0;
+    transition:
+        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Starting positions, one per direction */
+.fade-up    { transform: translateY(1rem);   filter: blur(6px); }
+.fade-left  { transform: translateX(-1.5rem); }
+.fade-right { transform: translateX(1.5rem); }
+
+/* Added by JS once the section scrolls into view */
+.fade-in-section.is-visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+}
+
+/* Accessibility: skip the motion if the user asked their OS for less of it */
+@media (prefers-reduced-motion: reduce) {
+    .btn-pulse { animation: none; }
+    .fade-in-section { opacity: 1; transform: none; filter: none; transition: none; }
+}
+
+/* Team carousel: a row of equal-width slots that slides left forever */
+.carousel-viewport {
+    --visible: 1.5;               /* members visible at once (small screens) */
+    container-type: inline-size;  /* lets slots size themselves from this box */
+    overflow: hidden;
+}
+
+@media (min-width: 40rem) {
+    .carousel-viewport { --visible: 2.5; }
+}
+
+@media (min-width: 48rem) {
+    .carousel-viewport { --visible: 3.5; }  /* 3 and a half members */
+}
+
+.carousel-track {
+    display: flex;
+    width: max-content;
+    animation: carousel-scroll 40s linear infinite; /* raise 40s to go slower */
+}
+
+/* Pause while the mouse is over the carousel */
+.carousel-viewport:hover .carousel-track {
+    animation-play-state: paused;
+}
+
+/* Every slot is the same width, so spacing is always equal */
+.carousel-item {
+    flex: 0 0 auto;
+    width: calc(100cqw / var(--visible));
+    display: flex;
+    justify-content: center;
+    padding: 0 0.5rem;
+}
+
+/* The track holds two copies of the team, so sliding by half
+   of its width lands exactly where the loop started */
+@keyframes carousel-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+/* Reduced motion: no auto-scroll, let the user swipe or scroll instead */
+@media (prefers-reduced-motion: reduce) {
+    .carousel-track { animation: none; }
+    .carousel-viewport { overflow-x: auto; }
+}
