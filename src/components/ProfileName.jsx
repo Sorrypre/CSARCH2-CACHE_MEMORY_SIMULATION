@@ -12,7 +12,7 @@ export default function ProfileName({ image, name }) {
                     />
                 ) : null}
             </div>
-            <span className="text-sm font-medium text-shadow-grey">{name}</span>
+            <span className="text-base font-semibold text-shadow-grey">{name}</span>
         </div>
     );
 }

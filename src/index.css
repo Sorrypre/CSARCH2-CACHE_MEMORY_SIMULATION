@@ -41,10 +41,16 @@ body {
     font-family: system-ui, -apple-system, sans-serif;
 }
 
-/* Pulse animation: runs all the time, stops while hovered */
+/* Pulse + synchronized Black-to-Red loop: turns red as it grows, black as it shrinks */
 @keyframes btn-pulse {
-    0%, 100% { transform: scale(1); }
-    50%      { transform: scale(1.07); }
+    0%, 100% {
+        transform: scale(1);
+        background-color: var(--color-shadow-grey);
+    }
+    50% {
+        transform: scale(1.07);
+        background-color: var(--color-oxblood);
+    }
 }
 
 .btn-pulse {
@@ -61,9 +67,9 @@ body {
 .fade-in-section {
     opacity: 0;
     transition:
-        opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 2.0s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 1.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Starting positions, one per direction */
