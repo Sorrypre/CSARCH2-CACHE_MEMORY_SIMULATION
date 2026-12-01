@@ -57,15 +57,9 @@ export default function CacheGrid({
 
             {/* Horizontal Scroll Wrapper */}
             <div className="flex-1 min-h-0 overflow-x-auto flex flex-col">
-                <div className={`${compact ? "min-w-[460px]" : "min-w-[540px]"} flex-1 min-h-0 flex flex-col`}>
+                <div className="min-w-[540px] flex-1 min-h-0 flex flex-col">
                     {/* Way Headers */}
-                    <div
-                        className={`grid ${
-                            compact
-                                ? "grid-cols-[58px_repeat(4,minmax(0,1fr))]"
-                                : "grid-cols-[64px_repeat(4,minmax(0,1fr))]"
-                        } gap-2 mb-2 text-[11px] font-bold text-shadow-grey-600 text-center shrink-0`}
-                    >
+                    <div className="grid grid-cols-[64px_repeat(4,minmax(0,1fr))] gap-2 mb-2 text-[11px] font-bold text-shadow-grey-600 text-center shrink-0">
                         <div className="text-left">Set</div>
                         <div>Way 0</div>
                         <div>Way 1</div>
@@ -82,11 +76,7 @@ export default function CacheGrid({
                         {grid.map((setWays, setIdx) => (
                             <div
                                 key={setIdx}
-                                className={`grid ${
-                                    compact
-                                        ? "grid-cols-[58px_repeat(4,minmax(0,1fr))]"
-                                        : "grid-cols-[64px_repeat(4,minmax(0,1fr))]"
-                                } gap-2 items-center`}
+                                className="grid grid-cols-[64px_repeat(4,minmax(0,1fr))] gap-2 items-center"
                             >
                                 <div className="text-xs font-mono font-bold text-shadow-grey bg-floral-white-600 border border-shadow-grey-900 rounded py-2.5 text-center whitespace-nowrap">
                                     Set {setIdx}
