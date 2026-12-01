@@ -1,4 +1,17 @@
-import React from "react";
+import { useEffect, useState } from "react";
+import { CacheSimulator } from "../core/CacheSimulator.js";
+import { ReadPolicy, ReplacementPolicy } from "../core/Constants.js";
+import {
+    generateMidRepeatSequence,
+    generateRandomSequence,
+    generateSequentialSequence,
+} from "../core/SequenceGenerator.js";
+import { calculateStats } from "../core/StatsCalculator.js";
+import ConfigSidebar from "../components/ConfigSidebar.jsx";
+import CacheGrid from "../components/CacheGrid.jsx";
+import TraceLog from "../components/TraceLog.jsx";
+import StatsPanel from "../components/StatsPanel.jsx";
+
 
 const CONFIG_FIELDS = [
     "Cache Blocks (n)",
@@ -14,96 +27,137 @@ const SETS = [0, 1, 2, 3];
 const WAYS = [0, 1, 2, 3];
 
 export default function SimPage() {
+    const [config, setConfig] = useState({
+        numberOfBlocks: 16,
+        blockSize: 16,
+        replacementPolicy: ReplacementPolicy.LRU,
+        readPolicy: ReadPolicy.NON_LOAD_THROUGH,
+        testCase: "sequential",
+        viewMode: "final",
+        speedMs: 400,
+    });
+
+    const [snapshots, setSnapshots] = useState([]);
+    const [stats, setStats] = useState(null);
+    const [stepIndex, setStepIndex] = useState(0);
+    const [isPlaying, setIsPlaying] = useState(false);
+
+    const buildSequence = (testCase, n) => {
+        if (testCase === "sequential") return generateSequentialSequence(n);
+        if (testCase === "mid-repeat") return generateMidRepeatSequence(n);
+        return generateRandomSequence();
+    };
+
+    const handleRunSimulation = () => {
+        const sequence = buildSequence(config.testCase, config.numberOfBlocks);
+        const sim = new CacheSimulator(
+            config.numberOfBlocks,
+            config.blockSize,
+            config.readPolicy,
+            config.replacementPolicy
+        );
+
+        const runSnapshots = sim.run(sequence);
+        const computedStats = calculateStats({
+            cacheHits: sim.cache_hits,
+            cacheMisses: sim.cache_misses,
+            blockSize: config.blockSize,
+            readPolicy: config.readPolicy,
+        });
+
+        setSnapshots(runSnapshots);
+        setStats(computedStats);
+
+        if (config.viewMode === "step") {
+            setStepIndex(0);
+            setIsPlaying(true);
+        } else {
+            setStepIndex(Math.max(0, runSnapshots.length - 1));
+            setIsPlaying(false);
+        }
+    };
+
+    const handleReset = () => {
+        setSnapshots([]);
+        setStats(null);
+        setStepIndex(0);
+        setIsPlaying(false);
+    };
+
+    // Step-by-step animation interval
+    useEffect(() => {
+        if (!isPlaying || config.viewMode !== "step" || snapshots.length === 0) return;
+
+        const timer = setInterval(() => {
+            setStepIndex((prev) => {
+                if (prev >= snapshots.length - 1) {
+                    setIsPlaying(false);
+                    return prev;
+                }
+                return prev + 1;
+            });
+        }, config.speedMs);
+
+        return () => clearInterval(timer);
+    }, [isPlaying, config.viewMode, config.speedMs, snapshots.length]);
+
+    const currentSnapshot =
+        snapshots.length > 0
+            ? config.viewMode === "final"
+                ? snapshots[snapshots.length - 1]
+                : snapshots[stepIndex]
+            : null;
+
     return (
-        <main className="flex-1 max-w-7xl mx-auto w-full p-4 grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-4">
-            {/* Left Panel: Configuration */}
-            <aside className="bg-floral-white-800 border border-shadow-grey-900 rounded-lg p-4 flex flex-col justify-between gap-4">
-                <div className="space-y-2.5">
-                    <h2 className="text-xs font-bold uppercase tracking-wider text-shadow-grey">
-                        Configuration
-                    </h2>
-
-                    {CONFIG_FIELDS.map((label) => (
-                        <div key={label}>
-                            <label className="block text-[11px] font-medium text-shadow-grey-600 mb-1">
-                                {label}
-                            </label>
-                            <input
-                                type="text"
-                                readOnly
-                                placeholder={label}
-                                className="w-full h-8 rounded border border-shadow-grey-900 bg-floral-white-900 px-2.5 text-xs text-shadow-grey placeholder:text-shadow-grey-800 focus:border-oxblood focus:outline-none"
-                            />
-                        </div>
-                    ))}
-                </div>
-
-                {/* Bottom Control Buttons */}
-                <div className="space-y-2 pt-2">
-                    <button
-                        type="button"
-                        className="w-full h-9 rounded bg-shadow-grey hover:bg-oxblood text-floral-white text-xs font-semibold transition-colors cursor-pointer"
-                    >
-                        Run Simulation
-                    </button>
-                    <div className="grid grid-cols-2 gap-2">
-                        <button
-                            type="button"
-                            className="h-8 rounded border border-shadow-grey-900 bg-floral-white-900 hover:bg-floral-white-600 text-xs font-medium text-shadow-grey cursor-pointer"
-                        >
-                            Step
-                        </button>
-                        <button
-                            type="button"
-                            className="h-8 rounded border border-shadow-grey-900 bg-floral-white-900 hover:bg-floral-white-600 text-xs font-medium text-shadow-grey cursor-pointer"
-                        >
-                            Reset
-                        </button>
-                    </div>
-                </div>
-            </aside>
+        <main className="max-w-7xl mx-auto w-full p-4 grid grid-cols-1 lg:grid-cols-[280px_1fr] items-start gap-4">
+            {/* Left Sidebar */}
+            <ConfigSidebar
+                config={config}
+                onChange={(updater) => {
+                    setConfig(updater);
+                    handleReset();
+                }}
+                onRun={handleRunSimulation}
+                onPrevStep={() => {
+                    setIsPlaying(false);
+                    setStepIndex((i) => Math.max(0, i - 1));
+                }}
+                onNextStep={() => {
+                    setIsPlaying(false);
+                    setStepIndex((i) => Math.min(snapshots.length - 1, i + 1));
+                }}
+                onReset={handleReset}
+                canStepPrev={stepIndex > 0}
+                canStepNext={stepIndex < snapshots.length - 1}
+                hasSnapshots={snapshots.length > 0}
+            />
 
             {/* Right Workspace */}
-            <div className="flex flex-col gap-4">
-                {/* Top Panel: Cache State (4-Way Grid) */}
-                <section className="bg-floral-white-800 border border-shadow-grey-900 rounded-lg p-4">
-                    <h2 className="text-xs font-bold uppercase tracking-wider text-shadow-grey mb-3">
-                        Cache State
-                    </h2>
+            <div className="w-full lg:h-[calc(100vh-5rem)] grid grid-cols-1 lg:grid-rows-[minmax(0,1fr)_minmax(0,1fr)] gap-4 min-h-0">
+                {/* Top 1/2 */}
+                <CacheGrid
+                    snapshot={currentSnapshot}
+                    totalSteps={snapshots.length}
+                    numSets={config.numberOfBlocks / 4}
+                    isPlaying={isPlaying}
+                    onTogglePlay={
+                        config.viewMode === "step" && snapshots.length > 0
+                            ? () => setIsPlaying((p) => !p)
+                            : null
+                    }
+                />
 
-                    <div className="space-y-2">
-                        {SETS.map((setIdx) => (
-                            <div key={setIdx} className="grid grid-cols-4 gap-2.5">
-                                {WAYS.map((wayIdx) => (
-                                    <div
-                                        key={wayIdx}
-                                        className="h-11 rounded border border-shadow-grey-900 bg-floral-white-900 flex items-center justify-center text-xs font-mono text-shadow-grey-700"
-                                    >
-                                        Set {setIdx} • Way {wayIdx}
-                                    </div>
-                                ))}
-                            </div>
-                        ))}
-                    </div>
-                </section>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 min-h-0">
+                    <TraceLog snapshots={snapshots} activeStep={currentSnapshot?.step} />
 
-                {/* Bottom Row: Trace Log & Statistics */}
-                <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <section className="bg-floral-white-800 border border-shadow-grey-900 rounded-lg p-4 flex flex-col min-h-[240px]">
-                        <h2 className="text-xs font-bold uppercase tracking-wider text-shadow-grey mb-2">
-                            Trace Log
-                        </h2>
-                        <div className="flex-1 rounded border border-shadow-grey-900 bg-floral-white-900 p-3 font-mono text-xs text-shadow-grey-700">
-                            {/* Render trace log lines here */}
+                    <section className="bg-floral-white-800 border border-shadow-grey-900 rounded-lg p-4 flex flex-col h-full min-h-0">
+                        <div className="border-b border-shadow-grey-900 pb-2 mb-2 shrink-0">
+                            <h2 className="text-xs font-bold uppercase tracking-wider text-shadow-grey">
+                                Statistics
+                            </h2>
                         </div>
-                    </section>
-
-                    <section className="bg-floral-white-800 border border-shadow-grey-900 rounded-lg p-4 flex flex-col min-h-[240px]">
-                        <h2 className="text-xs font-bold uppercase tracking-wider text-shadow-grey mb-2">
-                            Statistics
-                        </h2>
-                        <div className="flex-1 rounded border border-shadow-grey-900 bg-floral-white-900 p-3 text-xs text-shadow-grey-700">
-                            {/* Render statistical outputs here */}
+                        <div className="flex-1 min-h-0 overflow-y-auto rounded border border-shadow-grey-900 bg-floral-white-900 px-3 py-1">
+                            <StatsPanel stats={stats} />
                         </div>
                     </section>
                 </div>

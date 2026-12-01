@@ -1,0 +1,188 @@
+import { MAX_CACHE_BLOCKS, ReadPolicy, ReplacementPolicy} from "../core/Constants.js";
+
+const CACHE_BLOCK_SIZES = [4, 8, 16, 32, 64, 128, 256, 512].filter(n => n <= MAX_CACHE_BLOCKS);
+const BLOCK_SIZES = [2, 4, 8, 16, 32, 64]
+
+export default function ConfigSidebar({
+    config,
+    onChange,
+    onRun,
+    onPrevStep,
+    onNextStep,
+    onReset,
+    canStepPrev,
+    canStepNext,
+    hasSnapshots,
+    }) {
+    // Handler for updating a specific field in the config
+    const updateField = (field, value) => {
+        onChange((prev) => ({...prev, [field]: value }));
+    }
+
+    return (
+        <aside className="self-start bg-floral-white-800 border border-shadow-grey-900 rounded-lg p-4 flex flex-col gap-4">
+            <div className="space-y-2.5">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-shadow-grey border-b border-shadow-grey-900 pb-2">
+                    Configuration
+                </h2>
+
+                {/* Select Cache Blocks */}
+                <div>
+                    <label className="block text-[11px] font-medium text-shadow-grey-600 mb-1">
+                        Cache Blocks (n, power of 2)
+                    </label>
+                    <select
+                        value={config.numberOfBlocks}
+                        onChange={(e) =>
+                            onChange((prev) => ({
+                                ...prev,
+                                numberOfBlocks: Number(e.target.value),
+                            }))
+                        }
+                        className="w-full h-8 rounded border border-shadow-grey-900 bg-floral-white-900 px-2.5 text-xs text-shadow-grey focus:border-oxblood focus:outline-none"
+                    >
+                        {CACHE_BLOCK_SIZES.map((v) => (
+                            <option key={v} value={v}>
+                                {v}
+                            </option>
+                        ))}
+                    </select>
+                </div>
+                {/* Select Block Size */}
+                <div>
+                    <label className="block text-[11px] font-medium text-shadow-grey-600 mb-1">
+                        Block Size (words, power of 2)
+                    </label>
+                    <select
+                        value={config.blockSize}
+                        onChange={(e) => updateField("blockSize", Number(e.target.value))}
+                        className="w-full h-8 rounded border border-shadow-grey-900 bg-floral-white-900 px-2.5 text-xs text-shadow-grey focus:border-oxblood focus:outline-none"
+                    >
+                        {BLOCK_SIZES.map((v) => (
+                            <option key={v} value={v}>
+                                {v} words
+                            </option>
+                        ))}
+                    </select>
+
+                    {/* Select Replacement Policy */}
+                    <div>
+                        <label className="block text-[11px] font-medium text-shadow-grey-600 mb-1 mt-2">
+                            Replacement Policy
+                        </label>
+                        <select
+                            value={config.replacementPolicy}
+                            onChange={(e) => updateField("replacementPolicy", e.target.value)}
+                            className="w-full h-8 rounded border border-shadow-grey-900 bg-floral-white-900 px-2.5 text-xs text-shadow-grey focus:border-oxblood focus:outline-none"
+                        >
+                            <option value={ReplacementPolicy.LRU}>LRU</option>
+                            <option value={ReplacementPolicy.MRU}>MRU</option>
+                        </select>
+                    </div>
+
+                    {/* Select Read Policy */}
+                    <div>
+                        <label className="block text-[11px] font-medium text-shadow-grey-600 mb-1 mt-2">
+                            Read Policy
+                        </label>
+                        <select
+                            value={config.readPolicy}
+                            onChange={(e) => updateField("readPolicy", e.target.value)}
+                            className="w-full h-8 rounded border border-shadow-grey-900 bg-floral-white-900 px-2.5 text-xs text-shadow-grey focus:border-oxblood focus:outline-none"
+                        >
+                            <option value={ReadPolicy.LOAD_THROUGH}>Load Through</option>
+                            <option value={ReadPolicy.NON_LOAD_THROUGH}>Non Load Through</option>
+                        </select>
+                    </div>
+
+                    {/* Select Test Case Sequence */}
+                    <div>
+                        <label className="block text-[11px] font-medium text-shadow-grey-600 mb-1">
+                            Test Case Sequence
+                        </label>
+                        <select
+                            value={config.testCase}
+                            onChange={(e) => updateField("testCase", e.target.value)}
+                            className="w-full h-8 rounded border border-shadow-grey-900 bg-floral-white-900 px-2.5 text-xs text-shadow-grey focus:border-oxblood focus:outline-none"
+                        >
+                            <option value="sequential">Sequential (2n × 2)</option>
+                            <option value="mid-repeat">Mid-repeat Blocks</option>
+                            <option value="random">Random (64 accesses)</option>
+                        </select>
+                    </div>
+
+                    {/* Select View Mode */}
+                    <div>
+                        <label className="block text-[11px] font-medium text-shadow-grey-600 mb-1">
+                            View Mode
+                        </label>
+                        <select
+                            value={config.viewMode}
+                            onChange={(e) => updateField("viewMode", e.target.value)}
+                            className="w-full h-8 rounded border border-shadow-grey-900 bg-floral-white-900 px-2.5 text-xs text-shadow-grey focus:border-oxblood focus:outline-none"
+                        >
+                            <option value="final">Final Memory Snapshot</option>
+                            <option value="step">Step-by-Step Animated Trace</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label className="block text-[11px] font-medium text-shadow-grey-600 mb-1">
+                            Animation Speed
+                        </label>
+                        <select
+                            value={config.speedMs}
+                            onChange={(e) => updateField("speedMs", Number(e.target.value))}
+                            disabled={config.viewMode !== "step"}
+                            className="w-full h-8 rounded border border-shadow-grey-900 bg-floral-white-900 px-2.5 text-xs text-shadow-grey disabled:opacity-50 focus:border-oxblood focus:outline-none"
+                        >
+                            <option value={800}>Slow (0.8s / step)</option>
+                            <option value={400}>Normal (0.4s / step)</option>
+                            <option value={150}>Fast (0.15s / step)</option>
+                        </select>
+                    </div>
+                </div>
+
+                {/* Bottom Control Buttons */}
+                <div className="space-y-2 pt-2 border-t border-shadow-grey-900">
+                    <button
+                        type="button"
+                        onClick={onRun}
+                        className="w-full h-9 rounded bg-shadow-grey hover:bg-oxblood text-floral-white text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                        Run Simulation
+                    </button>
+
+                    {config.viewMode === "step" && hasSnapshots ? (
+                        <div className="grid grid-cols-2 gap-2">
+                            <button
+                                type="button"
+                                onClick={onPrevStep}
+                                disabled={!canStepPrev}
+                                className="h-8 rounded border border-shadow-grey-900 bg-floral-white-900 hover:bg-floral-white-600 disabled:opacity-40 text-xs font-medium text-shadow-grey cursor-pointer"
+                            >
+                                Prev Step
+                            </button>
+                            <button
+                                type="button"
+                                onClick={onNextStep}
+                                disabled={!canStepNext}
+                                className="h-8 rounded border border-shadow-grey-900 bg-floral-white-900 hover:bg-floral-white-600 disabled:opacity-40 text-xs font-medium text-shadow-grey cursor-pointer"
+                            >
+                                Next Step
+                            </button>
+                        </div>
+                    ) : (
+                        <button
+                            type="button"
+                            onClick={onReset}
+                            className="w-full h-8 rounded border border-shadow-grey-900 bg-floral-white-900 hover:bg-floral-white-600 text-xs font-medium text-shadow-grey cursor-pointer"
+                        >
+                            Reset
+                        </button>
+                    )}
+                </div>
+            </div>
+        </aside>
+    )
+}

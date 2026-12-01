@@ -1,0 +1,115 @@
+import { AccessStatus } from "../core/Constants.js";
+
+export default function CacheGrid({
+                                      snapshot,
+                                      totalSteps,
+                                      numSets,
+                                      isPlaying,
+                                      onTogglePlay,
+                                  }) {
+    const grid =
+        snapshot?.cacheGrid ??
+        Array.from({ length: numSets }, () =>
+            Array.from({ length: 4 }, () => ({
+                valid: false,
+                tag: null,
+                blockNumber: null,
+                lastUsed: 0,
+            }))
+        );
+
+    return (
+        <section className="bg-floral-white-800 border border-shadow-grey-900 rounded-lg p-4 flex flex-col h-full min-h-0">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-shadow-grey-900 pb-2 mb-3">
+                <div className="flex items-center gap-2.5">
+                    <h2 className="text-xs font-bold uppercase tracking-wider text-shadow-grey">
+                        Cache State (4-Way BSA)
+                    </h2>
+                    {snapshot && (
+                        <span
+                            className={`px-2 py-0.5 rounded text-[11px] font-bold ${
+                                snapshot.status === AccessStatus.HIT
+                                    ? "bg-floral-white-400 text-shadow-grey"
+                                    : "bg-oxblood text-floral-white"
+                            }`}
+                        >
+              Step {snapshot.step}/{totalSteps}: Blk {snapshot.blockNumber} — {snapshot.status}
+            </span>
+                    )}
+                </div>
+
+                {onTogglePlay && (
+                    <button
+                        type="button"
+                        onClick={onTogglePlay}
+                        className="px-3 py-1 rounded bg-oxblood hover:bg-oxblood-400 text-floral-white text-xs font-semibold transition-colors cursor-pointer"
+                    >
+                        {isPlaying ? "Pause Trace" : "Auto-Play"}
+                    </button>
+                )}
+            </div>
+
+            {/* Way Headers */}
+            <div className="grid grid-cols-[68px_repeat(4,minmax(0,1fr))] gap-2 mb-2 text-[11px] font-bold text-shadow-grey-600 text-center">
+                <div className="text-left">Set</div>
+                <div>Way 0</div>
+                <div>Way 1</div>
+                <div>Way 2</div>
+                <div>Way 3</div>
+            </div>
+
+            {/* Cache Sets & 4 Ways */}
+            <div className="flex-1 min-h-0 overflow-y-auto space-y-2 pr-1">
+                {grid.map((setWays, setIdx) => (
+                    <div
+                        key={setIdx}
+                        className="grid grid-cols-[68px_repeat(4,minmax(0,1fr))] gap-2 items-center"
+                    >
+                        <div className="text-xs font-mono font-bold text-shadow-grey bg-floral-white-600 border border-shadow-grey-900 rounded py-2.5 text-center">
+                            Set {setIdx}
+                        </div>
+
+                        {setWays.map((slot, wayIdx) => {
+                            const isActive =
+                                snapshot && snapshot.setIndex === setIdx && snapshot.way === wayIdx;
+
+                            return (
+                                <div
+                                    key={wayIdx}
+                                    className={`rounded border p-2 text-xs transition-colors ${
+                                        isActive
+                                            ? snapshot.status === AccessStatus.HIT
+                                                ? "border-floral-white-200 bg-floral-white-400/60"
+                                                : "border-oxblood bg-oxblood-900/70"
+                                            : slot.valid
+                                                ? "border-shadow-grey-800 bg-floral-white-900"
+                                                : "border-dashed border-shadow-grey-800 bg-floral-white-600/60 text-shadow-grey-700"
+                                    }`}
+                                >
+                                    {slot.valid ? (
+                                        <div className="flex flex-col gap-0.5">
+                                            <div className="flex justify-between font-bold text-shadow-grey">
+                                                <span>Blk {slot.blockNumber}</span>
+                                                <span className="text-[10px] font-mono text-shadow-grey-600">
+                          V:1
+                        </span>
+                                            </div>
+                                            <div className="flex justify-between text-[11px] font-mono text-shadow-grey-600">
+                                                <span>Tag: {slot.tag}</span>
+                                                <span>t={slot.lastUsed}</span>
+                                            </div>
+                                        </div>
+                                    ) : (
+                                        <div className="py-1.5 text-center font-mono text-[11px]">
+                                            Empty (V:0)
+                                        </div>
+                                    )}
+                                </div>
+                            );
+                        })}
+                    </div>
+                ))}
+            </div>
+        </section>
+    );
+}
