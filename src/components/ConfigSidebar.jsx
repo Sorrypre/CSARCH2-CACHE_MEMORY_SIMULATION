@@ -1,4 +1,4 @@
-import { MAX_CACHE_BLOCKS, ReadPolicy, ReplacementPolicy} from "../core/Constants.js";
+import { MAIN_MEMORY_BLOCKS, MAX_CACHE_BLOCKS, ReadPolicy, ReplacementPolicy } from "../core/Constants.js";
 
 const CACHE_BLOCK_SIZES = [4, 8, 16, 32, 64, 128, 256, 512].filter(n => n <= MAX_CACHE_BLOCKS);
 const BLOCK_SIZES = [2, 4, 8, 16, 32, 64]
@@ -13,6 +13,7 @@ export default function ConfigSidebar({
     canStepPrev,
     canStepNext,
     hasSnapshots,
+    sequenceError,
     }) {
     // Handler for updating a specific field in the config
     const updateField = (field, value) => {
@@ -108,9 +109,29 @@ export default function ConfigSidebar({
                             <option value="sequential">Sequential (2n × 2)</option>
                             <option value="mid-repeat">Mid-repeat Blocks</option>
                             <option value="random">Random (64 accesses)</option>
+                            <option value="custom">Custom Sequence</option>
                         </select>
                     </div>
-
+                    {/* Custom Sequence Input */}
+                    <div className="mt-2">
+                        <label className={`block text-[11px] font-medium text-shadow-grey-600 mb-1 ${
+                            config.testCase !== "custom" ? "opacity-50" : ""}`}>
+                            Custom Block Sequence (0–{MAIN_MEMORY_BLOCKS - 1}, comma-separated)
+                        </label>
+                        <input
+                            type="text"
+                            value={config.customSequence ?? ""}
+                            onChange={(e) => updateField("customSequence", e.target.value)}
+                            disabled={config.testCase !== "custom"}
+                            placeholder="e.g. 0, 4, 8, 0, 12, 4"
+                            className="w-full h-8 rounded border border-shadow-grey-900 bg-floral-white-900 px-2.5 text-xs text-shadow-grey placeholder:text-shadow-grey-400 disabled:opacity-50 disabled:cursor-not-allowed focus:border-oxblood focus:outline-none"
+                        />
+                        {config.testCase === "custom" && sequenceError && (
+                            <p className="mt-1 text-[11px] text-oxblood">
+                                {sequenceError}
+                            </p>
+                        )}
+                    </div>
                     {/* Select View Mode */}
                     <div>
                         <label className="block text-[11px] font-medium text-shadow-grey-600 mb-1">

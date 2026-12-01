@@ -5,26 +5,13 @@ import {
     generateMidRepeatSequence,
     generateRandomSequence,
     generateSequentialSequence,
+    parseCustomSequence,
 } from "../core/SequenceGenerator.js";
 import { calculateStats } from "../core/StatsCalculator.js";
 import ConfigSidebar from "../components/ConfigSidebar.jsx";
 import CacheGrid from "../components/CacheGrid.jsx";
 import TraceLog from "../components/TraceLog.jsx";
 import StatsPanel from "../components/StatsPanel.jsx";
-
-
-const CONFIG_FIELDS = [
-    "Cache Blocks (n)",
-    "Block Size (words)",
-    "Replacement Policy",
-    "Read Policy",
-    "Test Case Sequence",
-    "View Mode",
-    "Custom Input / Speed",
-];
-
-const SETS = [0, 1, 2, 3];
-const WAYS = [0, 1, 2, 3];
 
 export default function SimPage() {
     const [config, setConfig] = useState({
@@ -33,6 +20,7 @@ export default function SimPage() {
         replacementPolicy: ReplacementPolicy.LRU,
         readPolicy: ReadPolicy.NON_LOAD_THROUGH,
         testCase: "sequential",
+        customSequence: "",
         viewMode: "final",
         speedMs: 400,
     });
@@ -41,15 +29,26 @@ export default function SimPage() {
     const [stats, setStats] = useState(null);
     const [stepIndex, setStepIndex] = useState(0);
     const [isPlaying, setIsPlaying] = useState(false);
+    const [sequenceError, setSequenceError] = useState("");
 
-    const buildSequence = (testCase, n) => {
-        if (testCase === "sequential") return generateSequentialSequence(n);
-        if (testCase === "mid-repeat") return generateMidRepeatSequence(n);
+    const buildSequence = (cfg) => {
+        if (cfg.testCase === "sequential") return generateSequentialSequence(cfg.numberOfBlocks);
+        if (cfg.testCase === "mid-repeat") return generateMidRepeatSequence(cfg.numberOfBlocks);
+        if (cfg.testCase === "custom") return parseCustomSequence(cfg.customSequence);
         return generateRandomSequence();
     };
 
     const handleRunSimulation = () => {
-        const sequence = buildSequence(config.testCase, config.numberOfBlocks);
+        setSequenceError("");
+        let sequence;
+
+        try {
+            sequence = buildSequence(config);
+        } catch (err) {
+            setSequenceError(err.message);
+            return;
+        }
+
         const sim = new CacheSimulator(
             config.numberOfBlocks,
             config.blockSize,
@@ -82,6 +81,7 @@ export default function SimPage() {
         setStats(null);
         setStepIndex(0);
         setIsPlaying(false);
+        setSequenceError("");
     };
 
     // Step-by-step animation interval
@@ -130,6 +130,7 @@ export default function SimPage() {
                 canStepPrev={stepIndex > 0}
                 canStepNext={stepIndex < snapshots.length - 1}
                 hasSnapshots={snapshots.length > 0}
+                sequenceError={sequenceError}
             />
 
             {/* Right Workspace */}
