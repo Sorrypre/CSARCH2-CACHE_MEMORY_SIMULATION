@@ -1,6 +1,8 @@
 import { AccessStatus } from "../core/Constants.js";
 
 export default function CacheGrid({
+    title = "Cache State (4-Way BSA)",
+    compact = false,
     snapshot,
     totalSteps,
     numSets,
@@ -19,11 +21,15 @@ export default function CacheGrid({
         );
 
     return (
-        <section className="bg-floral-white-800 border border-shadow-grey-900 rounded-lg p-4 flex flex-col h-full min-h-0">
+        <section
+            className={`bg-floral-white-800 border border-shadow-grey-900 rounded-lg p-4 flex flex-col min-h-0 ${
+                compact ? "" : "h-full"
+            }`}
+        >
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-shadow-grey-900 pb-2 mb-3">
                 <div className="flex flex-wrap items-center gap-2">
                     <h2 className="text-xs font-bold uppercase tracking-wider text-shadow-grey">
-                        Cache State (4-Way BSA)
+                        {title}
                     </h2>
                     {snapshot && (
                         <span
@@ -49,11 +55,17 @@ export default function CacheGrid({
                 )}
             </div>
 
-            {/* Horizontal Scroll Wrapper for Mobile */}
+            {/* Horizontal Scroll Wrapper */}
             <div className="flex-1 min-h-0 overflow-x-auto flex flex-col">
-                <div className="min-w-[540px] flex-1 min-h-0 flex flex-col">
+                <div className={`${compact ? "min-w-[460px]" : "min-w-[540px]"} flex-1 min-h-0 flex flex-col`}>
                     {/* Way Headers */}
-                    <div className="grid grid-cols-[64px_repeat(4,minmax(0,1fr))] gap-2 mb-2 text-[11px] font-bold text-shadow-grey-600 text-center shrink-0">
+                    <div
+                        className={`grid ${
+                            compact
+                                ? "grid-cols-[58px_repeat(4,minmax(0,1fr))]"
+                                : "grid-cols-[64px_repeat(4,minmax(0,1fr))]"
+                        } gap-2 mb-2 text-[11px] font-bold text-shadow-grey-600 text-center shrink-0`}
+                    >
                         <div className="text-left">Set</div>
                         <div>Way 0</div>
                         <div>Way 1</div>
@@ -62,11 +74,19 @@ export default function CacheGrid({
                     </div>
 
                     {/* Cache Sets & 4 Ways */}
-                    <div className="flex-1 min-h-0 max-h-[380px] lg:max-h-none overflow-y-auto space-y-2 pr-1">
+                    <div
+                        className={`flex-1 min-h-0 overflow-y-auto space-y-2 pr-1 ${
+                            compact ? "max-h-[340px]" : "max-h-[380px] lg:max-h-none"
+                        }`}
+                    >
                         {grid.map((setWays, setIdx) => (
                             <div
                                 key={setIdx}
-                                className="grid grid-cols-[64px_repeat(4,minmax(0,1fr))] gap-2 items-center"
+                                className={`grid ${
+                                    compact
+                                        ? "grid-cols-[58px_repeat(4,minmax(0,1fr))]"
+                                        : "grid-cols-[64px_repeat(4,minmax(0,1fr))]"
+                                } gap-2 items-center`}
                             >
                                 <div className="text-xs font-mono font-bold text-shadow-grey bg-floral-white-600 border border-shadow-grey-900 rounded py-2.5 text-center whitespace-nowrap">
                                     Set {setIdx}

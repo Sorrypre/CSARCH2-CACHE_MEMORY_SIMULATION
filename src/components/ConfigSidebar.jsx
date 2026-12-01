@@ -1,7 +1,12 @@
-import { MAIN_MEMORY_BLOCKS, MAX_CACHE_BLOCKS, ReadPolicy, ReplacementPolicy } from "../core/Constants.js";
+import {
+    MAIN_MEMORY_BLOCKS,
+    MAX_CACHE_BLOCKS,
+    ReadPolicy,
+    ReplacementPolicy,
+} from "../core/Constants.js";
 
-const CACHE_BLOCK_SIZES = [4, 8, 16, 32, 64, 128, 256, 512].filter(n => n <= MAX_CACHE_BLOCKS);
-const BLOCK_SIZES = [2, 4, 8, 16, 32, 64]
+const CACHE_BLOCK_SIZES = [4, 8, 16, 32, 64, 128, 256, 512].filter((n) => n <= MAX_CACHE_BLOCKS);
+const BLOCK_SIZES = [2, 4, 8, 16, 32, 64];
 
 export default function ConfigSidebar({
     config,
@@ -14,11 +19,10 @@ export default function ConfigSidebar({
     canStepNext,
     hasSnapshots,
     sequenceError,
-    }) {
-    // Handler for updating a specific field in the config
+}) {
     const updateField = (field, value) => {
-        onChange((prev) => ({...prev, [field]: value }));
-    }
+        onChange((prev) => ({ ...prev, [field]: value }));
+    };
 
     return (
         <aside className="self-start bg-floral-white-800 border border-shadow-grey-900 rounded-lg p-4 flex flex-col gap-4">
@@ -49,6 +53,7 @@ export default function ConfigSidebar({
                         ))}
                     </select>
                 </div>
+
                 {/* Select Block Size */}
                 <div>
                     <label className="block text-[11px] font-medium text-shadow-grey-600 mb-1">
@@ -68,17 +73,35 @@ export default function ConfigSidebar({
 
                     {/* Select Replacement Policy */}
                     <div>
-                        <label className="block text-[11px] font-medium text-shadow-grey-600 mb-1 mt-2">
+                        <label
+                            className={`block text-[11px] font-medium text-shadow-grey-600 mb-1 mt-2 ${
+                                config.compareSideBySide ? "opacity-50" : ""
+                            }`}
+                        >
                             Replacement Policy
                         </label>
                         <select
                             value={config.replacementPolicy}
                             onChange={(e) => updateField("replacementPolicy", e.target.value)}
-                            className="w-full h-8 rounded border border-shadow-grey-900 bg-floral-white-900 px-2.5 text-xs text-shadow-grey focus:border-oxblood focus:outline-none"
+                            disabled={config.compareSideBySide}
+                            className="w-full h-8 rounded border border-shadow-grey-900 bg-floral-white-900 px-2.5 text-xs text-shadow-grey disabled:opacity-50 disabled:cursor-not-allowed focus:border-oxblood focus:outline-none"
                         >
                             <option value={ReplacementPolicy.LRU}>LRU</option>
                             <option value={ReplacementPolicy.MRU}>MRU</option>
                         </select>
+
+                        {/* Side-by-Side Comparison Toggle */}
+                        <label className="mt-2 flex items-center gap-2 text-[11px] font-medium text-shadow-grey-600 cursor-pointer select-none">
+                            <input
+                                type="checkbox"
+                                checked={Boolean(config.compareSideBySide)}
+                                onChange={(e) =>
+                                    updateField("compareSideBySide", e.target.checked)
+                                }
+                                className="h-3.5 w-3.5 rounded border-shadow-grey-900 accent-oxblood cursor-pointer"
+                            />
+                            <span>Compare Side-by-Side Replacement Policy</span>
+                        </label>
                     </div>
 
                     {/* Select Read Policy */}
@@ -98,7 +121,7 @@ export default function ConfigSidebar({
 
                     {/* Select Test Case Sequence */}
                     <div>
-                        <label className="block text-[11px] font-medium text-shadow-grey-600 mb-1">
+                        <label className="block text-[11px] font-medium text-shadow-grey-600 mb-1 mt-2">
                             Test Case Sequence
                         </label>
                         <select
@@ -112,10 +135,14 @@ export default function ConfigSidebar({
                             <option value="custom">Custom Sequence</option>
                         </select>
                     </div>
+
                     {/* Custom Sequence Input */}
                     <div className="mt-2">
-                        <label className={`block text-[11px] font-medium text-shadow-grey-600 mb-1 ${
-                            config.testCase !== "custom" ? "opacity-50" : ""}`}>
+                        <label
+                            className={`block text-[11px] font-medium text-shadow-grey-600 mb-1 ${
+                                config.testCase !== "custom" ? "opacity-50" : ""
+                            }`}
+                        >
                             Custom Block Sequence (0–{MAIN_MEMORY_BLOCKS - 1}, comma-separated)
                         </label>
                         <input
@@ -127,14 +154,13 @@ export default function ConfigSidebar({
                             className="w-full h-8 rounded border border-shadow-grey-900 bg-floral-white-900 px-2.5 text-xs text-shadow-grey placeholder:text-shadow-grey-400 disabled:opacity-50 disabled:cursor-not-allowed focus:border-oxblood focus:outline-none"
                         />
                         {config.testCase === "custom" && sequenceError && (
-                            <p className="mt-1 text-[11px] text-oxblood">
-                                {sequenceError}
-                            </p>
+                            <p className="mt-1 text-[11px] text-oxblood">{sequenceError}</p>
                         )}
                     </div>
+
                     {/* Select View Mode */}
                     <div>
-                        <label className="block text-[11px] font-medium text-shadow-grey-600 mb-1">
+                        <label className="block text-[11px] font-medium text-shadow-grey-600 mb-1 mt-2">
                             View Mode
                         </label>
                         <select
@@ -148,7 +174,7 @@ export default function ConfigSidebar({
                     </div>
 
                     <div>
-                        <label className="block text-[11px] font-medium text-shadow-grey-600 mb-1">
+                        <label className="block text-[11px] font-medium text-shadow-grey-600 mb-1 mt-2">
                             Animation Speed
                         </label>
                         <select
@@ -174,7 +200,7 @@ export default function ConfigSidebar({
                         Run Simulation
                     </button>
 
-                    {config.viewMode === "step" && hasSnapshots ? (
+                    {config.viewMode === "step" && hasSnapshots && (
                         <div className="grid grid-cols-2 gap-2">
                             <button
                                 type="button"
@@ -193,17 +219,17 @@ export default function ConfigSidebar({
                                 Next Step
                             </button>
                         </div>
-                    ) : (
-                        <button
-                            type="button"
-                            onClick={onReset}
-                            className="w-full h-8 rounded border border-shadow-grey-900 bg-floral-white-900 hover:bg-floral-white-600 text-xs font-medium text-shadow-grey cursor-pointer"
-                        >
-                            Reset
-                        </button>
                     )}
+
+                    <button
+                        type="button"
+                        onClick={onReset}
+                        className="w-full h-8 rounded border border-shadow-grey-900 bg-floral-white-900 hover:bg-floral-white-600 text-xs font-medium text-shadow-grey cursor-pointer"
+                    >
+                        Reset
+                    </button>
                 </div>
             </div>
         </aside>
-    )
+    );
 }
