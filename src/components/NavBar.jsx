@@ -1,5 +1,6 @@
 import React from "react";
 import { NavLink, Link } from "react-router";
+import logo from "../assets/cacheSimLogoDark.png"
 
 const NAV_ITEMS = [
     { path: "/about", label: "About" },
@@ -12,9 +13,14 @@ export default function Navbar() {
         <header className="sticky top-0 z-50 bg-shadow-grey text-floral-white px-6 py-3 flex items-center justify-center border-b border-shadow-grey-400">
             <Link
                 to="/"
-                className="absolute left-6 text-xs font-bold tracking-wider uppercase text-floral-white-700 hover:text-oxblood-700"
+                className="absolute left-6 text-xs font-bold tracking-wider uppercase text-floral-white-700 hover:text-oxblood-700 flex items-center gap-2"
             >
-                Group 7
+                <img
+                    src={logo}
+                    alt="Group 7 Logo"
+                    className="h-7 w-auto object-contain"
+                />
+                Cache Simulator
             </Link>
 
             <nav className="flex items-center gap-8 text-sm font-medium">
@@ -34,6 +40,9 @@ export default function Navbar() {
                     </NavLink>
                 ))}
             </nav>
+            <span className="absolute right-6 text-xs font-bold tracking-wider uppercase text-floral-white-700">
+                Group 7
+            </span>
         </header>
     );
 }

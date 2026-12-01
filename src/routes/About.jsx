@@ -28,7 +28,7 @@ export default function AboutPage() {
             <section className="min-h-[calc(100vh-3.25rem)] flex flex-col justify-center px-6 py-12">
                 <div className="max-w-6xl mx-auto w-full text-center">
                     <FadeIn>
-                        <h2 className="text-2xl sm:text-3xl font-bold tracking-wide text-shadow-grey mb-12">
+                        <h2 className="text-3xl sm:text-4xl font-bold tracking-wide text-shadow-grey mb-12 border-b-2 border-oxblood pb-2 inline-block">
                             WHO ARE WE?
                         </h2>
 
@@ -60,7 +60,7 @@ export default function AboutPage() {
             {/* Section 2: What Is This Project (Full-bleed slightly darker complementary surface) */}
             <section className="min-h-[calc(100vh-3.25rem)] w-full bg-floral-white-400/35 border-y border-shadow-grey-900 flex items-center px-6 py-16">
                 <div className="max-w-6xl mx-auto w-full">
-                    <FadeIn direction="left">
+                    <FadeIn direction="left" delay={100} >
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center w-full">
                             <div className="h-72 sm:h-80 rounded-xl bg-floral-white-900 border border-shadow-grey-800 shadow-xs overflow-hidden flex items-center justify-center p-3">
                                 <img
@@ -74,7 +74,7 @@ export default function AboutPage() {
                                     WHAT IS THIS PROJECT?
                                 </h3>
                                 <p className="text-base sm:text-lg text-shadow-grey-500 leading-relaxed">
-                                    This project is an interactive web-based Cache Memory Simulator designed to model and compare 4-Way Block-Set Associative (BSA) caching using Least Recently Used (LRU) and Most Recently Used (MRU) replacement policies. 
+                                    This project is an interactive web-based Cache Memory Simulator designed to model and compare <b>4-Way Block-Set Associative (BSA)</b> caching using Least Recently Used (LRU) and Most Recently Used (MRU) replacement policies. 
                                     Built around a 1024-block main memory architecture, the simulator lets users configure cache block counts, block sizes, and read policies (Load-through vs. Non-load-through) across Sequential, Mid-Repeat, and Random access patterns. 
                                     Through a live 4-way visual cache grid, step-by-step animation controls, detailed trace logs, and real-time performance metrics (hit/miss rates, total access time, and average memory access time), the system illustrates how replacement policies affect cache efficiency.
                                 </p>
