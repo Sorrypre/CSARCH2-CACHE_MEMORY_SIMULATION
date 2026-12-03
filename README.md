@@ -1,7 +1,7 @@
 # Machine 7: Cache Memory Simulation
 
 ## Links & Deliverables
-* **Live Deployment:** [Insert your live website deployment link here] 
+* **Live Deployment:** [Cache Simulator](https://cache-memory-simulation-4wsa.vercel.app) 
   * *(Note: Ensure this link is also provided in the "About" or "Website" section of your GitHub repository)*
 * **Video Walkthrough:** [Insert your YouTube video link here] 
   * *(Note: Must be 5 to 8 minutes, demonstrating correct system functions and covering all test cases)*
