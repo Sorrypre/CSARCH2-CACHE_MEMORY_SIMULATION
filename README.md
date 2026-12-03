@@ -9,15 +9,15 @@
 ---
 
 ## Table of Contents 
-1. [System Specifications and Parameters](#system-specifications-and-parameters)
-2. [How the Simulator Works](#how-the-simulator-works)
-3. [Test Cases](#test-cases)
-4. [Results and Deeper Analysis](#results-and-deeper-analysis)
-5. [Comparative Analysis](#comparative-analysis)
-6. [Running the Project](#running-the-project)
-7. [Project Structure](#project-structure)
-8. [Group Members](#group-members)
-9. [Repository Checklist](#repository-checklist)
+1. [System Specifications and Parameters](#1-system-specifications-and-parameters)
+2. [How the Simulator Works](#2-how-the-simulator-works)
+3. [Test Cases](#3-test-cases)
+4. [Results and Deeper Analysis](#4-results-and-deeper-analysis)
+5. [Comparative Analysis](#5-comparative-analysis)
+6. [Running the Project](#6-running-the-project)
+7. [Project Structure](#7-project-structure)
+8. [Group Members](#8-group-members)
+9. [Repository Checklist](#9-repository-checklist)
 
 ---
 
@@ -104,7 +104,7 @@ With the default being a 16-word block, the miss penalty is 162ns (non-load-thro
 ---
 
 ## 3. Test Cases
-*Below is the description and the initial analysis of the three test cases. The detailed analysis can be found in the [next section](#results-and-deeper-analysis)*.
+*Below is the description and the initial analysis of the three test cases. The detailed analysis can be found in the [next section](#4-results-and-deeper-analysis)*.
 
 ### Test Case 1: Sequential Sequence
 * **Description:** Access up to 2n cache blocks, and repeat this sequence twice.
@@ -190,7 +190,7 @@ With the default being a 16-word block, the miss penalty is 162ns (non-load-thro
 ---
 
 ## 5. Comparative Analysis
-*Comparisons were done using the default configuration as the basis (16 cache block count, 16 block size count, non read through policy, and repeated for 10 times), unless switching to another configuration would yield different results not already discussed in the [previous section](#results_and_deeper_analysis).*
+*Comparisons were done using the default configuration as the basis (16 cache block count, 16 block size count, non read through policy, and repeated for 10 times), unless switching to another configuration would yield different results not already discussed in the [Results and Deeper Analysis](#3-results_and_deeper_analysis) section.*
 
 ### Test Case 1: Sequential
 | Metric | 4-Way BSA + LRU | 4-Way BSA + MRU |
