@@ -190,7 +190,7 @@ With the default being a 16-word block, the miss penalty is 162ns (non-load-thro
 ---
 
 ## 5. Comparative Analysis
-*Comparisons were done using the default configuration as the basis (16 cache block count, 16 block size count, non read through policy, and repeated for 10 times), unless switching to another configuration would yield different results not already discussed in the [Results and Deeper Analysis](#3-results_and_deeper_analysis) section.*
+*Comparisons were done using the default configuration as the basis (16 cache block count, 16 block size count, non read through policy, and repeated for 10 times), unless switching to another configuration would yield different results not already discussed in the [Results and Deeper Analysis](#4-results-and-deeper-analysis) section.*
 
 ### Test Case 1: Sequential
 | Metric | 4-Way BSA + LRU | 4-Way BSA + MRU |
