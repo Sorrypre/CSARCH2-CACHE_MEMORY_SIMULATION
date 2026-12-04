@@ -290,8 +290,13 @@ tests/                            # Vitest suites
 
 ---
 
-## 9. Repository Checklist
+## 9. Youtube Walkthrough
+https://youtu.be/agqqQTS8gA0
+
+---
+
+## 10. Repository Checklist
 - [x] Source code is complete and commented
 - [x] Live deployment link is added above and it is located in the repository “About” section
-- [ ] Video walkthrough link added above, being 5-8 minutes long, and all test cases found)
+- [x] Video walkthrough link added above, being 5-8 minutes long, and all test cases found)
 - [ ] Screenshots of program output for all test cases and the specifications added to the repository
