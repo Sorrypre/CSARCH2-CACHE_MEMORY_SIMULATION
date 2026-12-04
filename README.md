@@ -291,6 +291,18 @@ tests/                            # Vitest suites
 ---
 
 ## 9. Screenshots
+LRU - Sequential
+<img width="2470" height="1421" alt="image" src="https://github.com/user-attachments/assets/91e45cdc-a91b-4bcf-b120-b9c5b90f1364" />
+MRU - Sequential
+<img width="2475" height="1434" alt="image" src="https://github.com/user-attachments/assets/3bbd4cbc-fa82-4de7-b0d9-982b98711a9c" />
+LRU - Mid-Repeat
+<img width="2470" height="1427" alt="image" src="https://github.com/user-attachments/assets/09af7c94-b1cd-48d0-8b58-673b9f58d4e5" />
+MRU - Mid-Repeat
+<img width="2470" height="1424" alt="image" src="https://github.com/user-attachments/assets/a2f34bf0-e3e3-424f-982e-74f84f83786b" />
+LRU - Random
+<img width="2467" height="1431" alt="image" src="https://github.com/user-attachments/assets/4abec91c-43bb-4a09-8bd8-0e7b015eeab9" />
+MRU - Random
+<img width="2471" height="1421" alt="image" src="https://github.com/user-attachments/assets/f00974f7-75d8-4c2e-af43-9d22b44415df" />
 
 ---
 
