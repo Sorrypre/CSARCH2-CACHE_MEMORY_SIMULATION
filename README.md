@@ -310,4 +310,4 @@ MRU - Random
 - [x] Source code is complete and commented
 - [x] Live deployment link is added above and it is located in the repository “About” section
 - [x] Video walkthrough link added above, being 5-8 minutes long, and all test cases found)
-- [ ] Screenshots of program output for all test cases and the specifications added to the repository
+- [x] Screenshots of program output for all test cases and the specifications added to the repository
